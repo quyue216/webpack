@@ -3,8 +3,9 @@ const path = require("path");
 // html插件
 var HtmlWebpackPlugin = require("html-webpack-plugin");
 var webpack = require("webpack");
-
+const MiniCssExtractPlugin = require("mini-css-extract-plugin");
 const CopyPlugin = require("copy-webpack-plugin");
+
 module.exports = {
   mode: "development",
   entry: {
@@ -12,9 +13,16 @@ module.exports = {
     login: "./src/login.js",
   },
   output: {
-    filename: "[name].[contenthash].js",
+    filename: "js/[name].[contenthash].js",
     path: path.resolve(__dirname, "dist"),
     clean: true,
+  },
+  devServer: {
+    static: {
+      directory: path.join(__dirname, "dist"),
+    },
+    // compress: true,
+    port: 8090,
   },
   plugins: [
     new HtmlWebpackPlugin({
@@ -39,18 +47,22 @@ module.exports = {
         { from: "src/img", to: "img" },
       ],
     }),
+    new MiniCssExtractPlugin({
+       filename: "css/[name].[contenthash].css",
+       chunkFilename: "css/[name].[contenthash].css",
+    })
   ],
   module: {
     rules: [
       {
         test: /\.css$/,
-        use: ["style-loader", "css-loader"],
+        use: [MiniCssExtractPlugin.loader, "css-loader"],
       },
       {
         test: /\.(png|jpe?g|gif|webp|svg)$/i,
         type: "asset",
         generator: {
-          filename: "images/[name].[hash:8][ext]",
+          filename: "img/[name].[hash:8][ext]",
         },
         parser: {
           dataUrlCondition: {
