@@ -5,8 +5,8 @@ var HtmlWebpackPlugin = require("html-webpack-plugin");
 var webpack = require("webpack");
 const MiniCssExtractPlugin = require("mini-css-extract-plugin");
 const CopyPlugin = require("copy-webpack-plugin");
-const TerserPlugin = require('terser-webpack-plugin');
-const CssMinimizerPlugin = require('css-minimizer-webpack-plugin');
+const TerserPlugin = require("terser-webpack-plugin");
+const CssMinimizerPlugin = require("css-minimizer-webpack-plugin");
 
 module.exports = {
   mode: "development",
@@ -53,10 +53,10 @@ module.exports = {
       filename: "css/[name].[contenthash].css",
       chunkFilename: "css/[name].[contenthash].css",
     }),
-    new MiniCssExtractPlugin()
+    new MiniCssExtractPlugin(),
   ],
   optimization: {
-    minimize: true,
+    /*  minimize: true,
     minimizer: [
       new TerserPlugin({
         // 这里写你的自定义配置
@@ -67,7 +67,24 @@ module.exports = {
         },
       }),
       new CssMinimizerPlugin(),
-    ],
+    ], */
+    splitChunks: {
+      chunks: "all",
+      name: "common",
+      minSize: 1024 * 30,
+      cacheGroups:{
+        jquery:{
+          test:/jquery/,
+          name:'jquery',
+          chunks:'all',
+        },
+        'lodash-es':{
+          test:/lodash-es/,
+          name:"lodash-es",
+          chunks:'all'
+        }
+      }
+    },
   },
   module: {
     rules: [
