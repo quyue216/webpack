@@ -93,6 +93,10 @@ module.exports = {
         use: [MiniCssExtractPlugin.loader, "css-loader"],
       },
       {
+        test:/\.ejs/,
+        type: 'asset/source',
+      },
+      {
         test: /\.(png|jpe?g|gif|webp|svg)$/i,
         type: "asset",
         generator: {
