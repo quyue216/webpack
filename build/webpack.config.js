@@ -11,17 +11,17 @@ const CssMinimizerPlugin = require("css-minimizer-webpack-plugin");
 module.exports = {
   mode: "development",
   entry: {
-    home: "./src/index.js",
-    login: "./src/login.js",
+    home: path.resolve(__dirname,"../src/index.js"),
+    login: path.resolve(__dirname,"../src/login.js"),
   },
   output: {
     filename: "js/[name].[contenthash].js",
-    path: path.resolve(__dirname, "dist"),
+    path: path.resolve(__dirname, "../dist"),
     clean: true,
   },
   devServer: {
     static: {
-      directory: path.join(__dirname, "dist"),
+      directory: path.join(__dirname, "../dist"),
     },
     // compress: true,
     port: 8090,
@@ -29,13 +29,13 @@ module.exports = {
   plugins: [
     new HtmlWebpackPlugin({
       title: "工程化改造项目首页",
-      template: "./src/index.html",
+      template: path.resolve(__dirname,"../src/index.html"),
       filename: "home.html",
       chunks: ["home"],
     }),
     new HtmlWebpackPlugin({
       title: "登录",
-      template: "./src/login.html",
+      template: path.resolve(__dirname,"../src/login.html"),
       filename: "login.html",
       chunks: ["login"],
     }),
@@ -46,7 +46,7 @@ module.exports = {
     new CopyPlugin({
       patterns: [
         // 例1：把 src/assets/video 整个拷到 dist/video
-        { from: "src/img", to: "img" },
+        { from: path.resolve(__dirname,"../src/img"), to: "img" },
       ],
     }),
     new MiniCssExtractPlugin({
