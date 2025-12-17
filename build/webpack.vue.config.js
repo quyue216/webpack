@@ -1,6 +1,7 @@
 const HtmlWebpackPlugin = require("html-webpack-plugin");
+const MiniCssExtractPlugin = require("mini-css-extract-plugin");
 // vueLoader配置
-const  VueLoaderPlugin = require('vue-loader').VueLoaderPlugin
+const VueLoaderPlugin = require("vue-loader").VueLoaderPlugin;
 
 const path = require("path");
 
@@ -13,7 +14,8 @@ module.exports = () => {
   return {
     mode: "development",
     entry: {
-      home: resolve(__dirname, "../src/main.js"), //object可以配置多入口
+      // home: resolve(__dirname, "../src/main.js"), //object可以配置多入口
+      login: resolve(__dirname, "../src/login.js"),
     },
     output: {
       filename: "js/[name].[contenthash].js",
@@ -27,21 +29,49 @@ module.exports = () => {
       port: 8090,
     },
     plugins: [
-      new HtmlWebpackPlugin({
+      /* new HtmlWebpackPlugin({
         title: "首页升级为vue",
         template: resolve(__dirname, "../public/index.html"),
         filename: "home.html",
         chunks: ["home"],
+      }), */
+      new HtmlWebpackPlugin({
+        title: "登录升级为vue",
+        template: resolve(__dirname, "../public/index.html"),
+        filename: "login.html",
+        chunks: ["login"],
       }),
-      new VueLoaderPlugin()
+      new VueLoaderPlugin(),
+      new MiniCssExtractPlugin(),
     ],
-    module:{
-        rules:[
-            {
-              test:/\.vue$/,
-              use:"vue-loader",
-            }
-        ]
-    }
+    module: {
+      rules: [
+        {
+          test: /\.vue$/,
+          use: "vue-loader",
+        },
+        {
+          test: /\.css$/,
+          use: [MiniCssExtractPlugin.loader, "css-loader"],
+        },
+        {
+          test: /\.(png|jpe?g|gif|webp|svg)$/i,
+          type: "assets",
+          generator: {
+            filename: "img/[name].[hash:8][ext]",
+          },
+          parser: {
+            dataUrlCondition: {
+              maxSize: 8 * 1024,
+            },
+          },
+        },
+      ],
+    },
+    resolve: {
+      alias: {
+        "@": resolve(__dirname, "../src"), // 指向 src
+      },
+    },
   };
 };
