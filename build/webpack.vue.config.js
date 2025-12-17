@@ -4,6 +4,7 @@ const MiniCssExtractPlugin = require("mini-css-extract-plugin");
 const VueLoaderPlugin = require("vue-loader").VueLoaderPlugin;
 
 const path = require("path");
+const { ProvidePlugin } = require("webpack");
 
 // webpack地址解析
 function resolve(...rest) {
@@ -14,7 +15,7 @@ module.exports = () => {
   return {
     mode: "development",
     entry: {
-      // home: resolve(__dirname, "../src/main.js"), //object可以配置多入口
+      home: resolve(__dirname, "../src/index.js"), //object可以配置多入口
       login: resolve(__dirname, "../src/login.js"),
     },
     output: {
@@ -29,17 +30,21 @@ module.exports = () => {
       port: 8090,
     },
     plugins: [
-      /* new HtmlWebpackPlugin({
+      new HtmlWebpackPlugin({
         title: "首页升级为vue",
         template: resolve(__dirname, "../public/index.html"),
         filename: "home.html",
         chunks: ["home"],
-      }), */
+      }),
       new HtmlWebpackPlugin({
         title: "登录升级为vue",
         template: resolve(__dirname, "../public/index.html"),
         filename: "login.html",
         chunks: ["login"],
+      }),
+      new ProvidePlugin({
+        $: "jquery",
+        jQuery: "jquery",
       }),
       new VueLoaderPlugin(),
       new MiniCssExtractPlugin(),
@@ -50,13 +55,17 @@ module.exports = () => {
           test: /\.vue$/,
           use: "vue-loader",
         },
+        /* {
+          test: /\.ejs/,
+          type: "asset/source",
+        }, */
         {
           test: /\.css$/,
           use: [MiniCssExtractPlugin.loader, "css-loader"],
         },
         {
           test: /\.(png|jpe?g|gif|webp|svg)$/i,
-          type: "assets",
+          type: "asset",
           generator: {
             filename: "img/[name].[hash:8][ext]",
           },
