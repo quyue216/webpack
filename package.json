@@ -6,6 +6,7 @@
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
     "build": "webpack --config build/webpack.config.js",
+    "build:vue": "webpack --config build/webpack.vue.config.js",
     "start": "webpack serve --open"
   },
   "keywords": [],
@@ -28,6 +29,6 @@
   "dependencies": {
     "jquery": "^1.12.4",
     "lodash-es": "^4.17.21",
-    "vue": "^3.5.25"
+    "vue": "^2.7.16"
   }
 }
