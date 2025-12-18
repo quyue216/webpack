@@ -6,8 +6,8 @@
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
     "build": "webpack --config build/webpack.config.js",
-    "build:vue": "webpack --config build/webpack.vue.config.js",
-    "start": "webpack serve --open"
+    "build:mpa": "webpack --config build/webpack.vue.mpa.config.js",
+    "start:mpa": "webpack serve --config build/webpack.vue.mpa.config.js --open"
   },
   "keywords": [],
   "author": "",

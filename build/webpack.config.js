@@ -53,7 +53,7 @@ module.exports = {
       filename: "css/[name].[contenthash].css",
       chunkFilename: "css/[name].[contenthash].css",
     }),
-    new MiniCssExtractPlugin(),
+    // new MiniCssExtractPlugin(),
   ],
   optimization: {
     /*  minimize: true,

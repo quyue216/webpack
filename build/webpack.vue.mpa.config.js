@@ -79,7 +79,7 @@ module.exports = () => {
     },
     resolve: {
       alias: {
-        "@": resolve(__dirname, "../src"), // 指向 src
+        "@": resolve(__dirname, "../src"), // 指向 src  路径别名
       },
     },
   };

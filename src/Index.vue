@@ -10,7 +10,7 @@
           <div class="fr clearfix" id="top1">
             <p class="fl">
               <a href="#" id="login">登录</a>
-              <a href="#" id="reg">注册</a>
+              <a href="login.html" id="reg">注册</a>
             </p>
             <form action="#" method="get" class="fl">
               <input type="text" placeholder="热门搜索：干花花瓶" />
@@ -436,6 +436,11 @@
 </template>
 
 <script>
+//引入js
+import  './js/jquery.flexslider-min.js'
+import  './js/public.js'
+import  './js/nav.js'
+
 export default {
   data() {
     return {
