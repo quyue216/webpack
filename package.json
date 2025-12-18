@@ -6,8 +6,11 @@
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
     "build": "webpack --config build/webpack.config.js",
+    "start":"webpack serve",
     "build:mpa": "webpack --config build/webpack.vue.mpa.config.js",
-    "start:mpa": "webpack serve --config build/webpack.vue.mpa.config.js --open"
+    "start:mpa": "webpack serve --config build/webpack.vue.mpa.config.js --open",
+     "build:spa": "webpack --config build/webpack.vue.config.js",
+    "start:spa": "webpack serve --config build/webpack.vue.config.js --open"
   },
   "keywords": [],
   "author": "",
@@ -29,6 +32,7 @@
   "dependencies": {
     "jquery": "^1.12.4",
     "lodash-es": "^4.17.21",
-    "vue": "^2.7.16"
+    "vue": "^2.7.16",
+    "vue-router": "^3.6.5"
   }
 }
